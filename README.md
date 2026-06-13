@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Teach_Tag
 
 Phase 1: MODELS
@@ -7,6 +8,21 @@ Phase 1: MODELS
 ├── makemigrations
 └── migrate, +
 
+=======
+"# Teach_Tag"
+
+# Teach_Tag
+
+CustomUser degan model kerak biz uchun hozir shunday model menga kerak bo'lmoqda, modellarim uchun va singup va log in uchun ham
+
+Phase 1: MODELS
+├── accounts/models.py   → CustomUser (role, phone, photo)
+├── students/models.py   → Group, Student (coin)
+├── davomat/models.py    → Lesson, Attendance
+├── makemigrations
+└── migrate
+
+>>>>>>> Stashed changes
 Phase 2: ADMIN
 ├── accounts/admin.py    → CustomUser ro'yxatga olish
 ├── students/admin.py    → Group, Student
