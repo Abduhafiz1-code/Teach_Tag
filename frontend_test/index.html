@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vue3 API Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 1rem; }
+    .card { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px }
+    label { display:block; margin-top: .5rem }
+    input[type=text], input[type=password], input[type=number] { width: 100%; padding: .4rem }
+    button { margin-top: .6rem }
+    pre { background:#f6f8fa; padding:.5rem; border-radius:4px }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h2>Vue3 API Test</h2>
+
+    <div class="card">
+      <h3>Register</h3>
+      <label>Username <input v-model="register.username" type="text"></label>
+      <label>Email <input v-model="register.email" type="text"></label>
+      <label>Password <input v-model="register.password" type="password"></label>
+      <label><input type="checkbox" v-model="register.is_teacher"> Is teacher</label>
+      <button @click="doRegister">Register</button>
+      <div v-if="registerResult">Result: <pre>{{ registerResult }}</pre></div>
+    </div>
+
+    <div class="card">
+      <h3>Login</h3>
+      <label>Username <input v-model="login.username" type="text"></label>
+      <label>Password <input v-model="login.password" type="password"></label>
+      <button @click="doLogin">Login</button>
+      <div v-if="loginResult">Result: <pre>{{ loginResult }}</pre></div>
+    </div>
+
+    <div class="card">
+      <h3>Create Payment</h3>
+      <label>User ID <input v-model.number="payment.user_id" type="number"></label>
+      <label>Amount <input v-model.number="payment.amount" type="number" step="0.01"></label>
+      <label>Currency <input v-model="payment.currency" type="text"></label>
+      <label>Transaction ID <input v-model="payment.transaction_id" type="text"></label>
+      <button @click="createPayment">Create Payment</button>
+      <div v-if="paymentResult">Result: <pre>{{ paymentResult }}</pre></div>
+    </div>
+
+    <div class="card">
+      <h3>List Payments</h3>
+      <label>User ID <input v-model.number="listUserId" type="number"></label>
+      <button @click="listPayments">Fetch Payments</button>
+      <div v-if="payments.length">
+        <h4>Payments</h4>
+        <ul>
+          <li v-for="p in payments" :key="p.id">{{ p.id }} — {{ p.amount }} {{ p.currency }} — {{ p.status }}</li>
+        </ul>
+      </div>
+      <div v-else-if="paymentsFetched">No payments found.</div>
+    </div>
+
+    <hr>
+    <small>Endpoints used: <code>/api/accounts/register/</code>, <code>/api/accounts/login/</code>, <code>/api/payments/create/</code>, <code>/api/payments/list/</code></small>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="/frontend_test/app.js"></script>
+</body>
+</html>
