@@ -10,7 +10,7 @@ class Group(models.Model):
         CustomUser,
         on_delete=models.SET_NULL,
         null=True,
-        related_name="groups",
+        related_name="teaching_groups",
         limit_choices_to={"role": "teacher"},
     )
     created_at = models.DateTimeField(auto_now_add=True)

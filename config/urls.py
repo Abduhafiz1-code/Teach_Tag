@@ -13,5 +13,5 @@ urlpatterns = [
     # Applar
     path("api/accounts/", include("accounts.urls")),
     path("api/students/", include("students.urls")),
-    path("api/davomat/", include("davomat.urls")),
+    path("api/attendance/", include("attendance.urls")),
 ]
